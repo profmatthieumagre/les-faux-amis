@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Faux-Amis — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .85rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero p{max-width:650px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:1rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:940px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  /* BIG FAUX-AMI CARDS */
+  .fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin:1.2rem 0 2rem}
+  .fa-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .fa-card .fc-head{background:var(--ink);padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem}
+  .fa-card .fc-fr{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--accent2)}
+  .fa-card .fc-arrow{color:#666;font-size:.8rem}
+  .fa-card .fc-en{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:#88c8ff}
+  .fa-card .fc-body{padding:.9rem 1rem}
+  .fa-card .fc-danger{background:#fff5f0;border-left:3px solid var(--accent);padding:.5rem .7rem;border-radius:3px;margin-bottom:.6rem;font-size:.82rem;color:#5a1810}
+  .fa-card .fc-danger .dl{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+  .fa-card .fc-correct{background:#f0fff8;border-left:3px solid var(--green);padding:.5rem .7rem;border-radius:3px;margin-bottom:.6rem;font-size:.82rem;color:#1a4a2a}
+  .fa-card .fc-correct .dl{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:.2rem}
+  .fa-card .fc-note{font-size:.78rem;color:var(--ink3);font-style:italic;margin-top:.4rem;padding:.4rem .6rem;background:var(--bg2);border-radius:3px}
+  .fa-card em{font-style:italic}
+  .fa-card .badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;margin-left:.4rem}
+  .badge-danger{background:var(--accent);color:#fff}
+  .badge-ok{background:var(--green);color:#fff}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:200px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:52px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){.container{padding:1.5rem 1rem 3rem}.hero{padding:2.5rem 1.2rem 2rem}.fa-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('vie',this)">Vie courante</a>
+    <a href="#" class="nav-link" onclick="showMod('politique',this)">Politique & Société</a>
+    <a href="#" class="nav-link" onclick="showMod('verbes',this)">Verbes & Actions</a>
+    <a href="#" class="nav-link" onclick="showMod('pratique',this)">Pratique</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Points de friction français / anglais</div>
+  <h1>Les <em>Faux-Amis</em></h1>
+  <p>Des mots qui se ressemblent en français et en anglais mais qui ne signifient pas la même chose. Certains coûtent très cher dans un essai ou une version. Les voici, classés et expliqués.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('vie',this)">① Vie courante</button>
+    <button class="module-tab" onclick="showMod('politique',this)">② Politique & Société</button>
+    <button class="module-tab" onclick="showMod('verbes',this)">③ Verbes & Actions</button>
+    <button class="module-tab" onclick="showMod('pratique',this)">④ Pratique</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — VIE COURANTE ══════════════════════════ -->
+  <div id="mod-vie" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — Les plus fréquents</div>
+      <h2>Faux-amis de la vie courante</h2>
+      <p>Ces mots apparaissent dans presque tous les textes. Les confondre produit des contresens immédiatement visibles.</p>
+    </div>
+
+    <div class="fa-grid">
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">actuellement</span><span class="fc-arrow">≠</span><span class="fc-en">actually</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>Actually, the economy is growing.</em><br>= En fait / À vrai dire (pas « actuellement »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>Currently / At present / Nowadays, the economy is growing.</em></div>
+          <div class="fc-note">actually = en réalité, en fait — pour rectifier ou insister</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">éventuellement</span><span class="fc-arrow">≠</span><span class="fc-en">eventually</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>Eventually, we could consider this option.</em><br>= finalement, au bout du compte (pas « peut-être »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>Possibly / Perhaps / If need be, we could consider this option.</em></div>
+          <div class="fc-note">eventually = finalement, en fin de compte, au bout du compte</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">sensible</span><span class="fc-arrow">≠</span><span class="fc-en">sensible</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>She is a very sensible person.</em><br>= raisonnable, sensé (pas « sensible »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>She is a very sensitive person.</em><br><em>sensitive = qui ressent facilement / qui réagit à</em></div>
+          <div class="fc-note">sensible (EN) = raisonnable | sensitive (EN) = sensible (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">sympathique</span><span class="fc-arrow">≠</span><span class="fc-en">sympathetic</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>He is very sympathetic.</em><br>= compatissant, compréhensif (pas « sympa »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>He is very nice / friendly / pleasant / likeable.</em></div>
+          <div class="fc-note">sympathetic = qui compatit, qui comprend — pas simplement agréable</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">large</span><span class="fc-arrow">≠</span><span class="fc-en">large</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>The river is very large.</em><br>= grand en taille (pas « large »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>The river is very wide. / It is a large country.</em></div>
+          <div class="fc-note">large (EN) = grand | wide (EN) = large (FR) — dimension horizontale</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">librairie</span><span class="fc-arrow">≠</span><span class="fc-en">library</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>I bought this book at the library.</em><br>= bibliothèque (pas « librairie »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I bought this book at the bookshop / bookstore.</em></div>
+          <div class="fc-note">library = bibliothèque | bookshop / bookstore = librairie</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">agenda</span><span class="fc-arrow">≠</span><span class="fc-en">agenda</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux (usage courant)</div><em>I wrote it in my agenda.</em><br>= ordre du jour, programme (pas « agenda personnel »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I wrote it in my diary / planner. / The meeting agenda is ready.</em></div>
+          <div class="fc-note">agenda (EN) = ordre du jour | diary / planner = agenda personnel</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">rude</span><span class="fc-arrow">≠</span><span class="fc-en">rude</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>The mountain path was very rude.</em><br>= impoli, grossier (pas « rude / difficile »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>The path was very rugged / harsh / rough.</em></div>
+          <div class="fc-note">rude (EN) = impoli, grossier | harsh / rough = rude (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">location</span><span class="fc-arrow">≠</span><span class="fc-en">location</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>The location of a car costs a lot.</em><br>= emplacement, lieu (pas « location »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>The rental of a car costs a lot. / Car hire is expensive.</em></div>
+          <div class="fc-note">location (EN) = emplacement, lieu | rental / hire = location (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">occasion</span><span class="fc-arrow">≠</span><span class="fc-en">occasion</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div><em>On this occasion = en cette occasion ✅</em><br>Mais : « acheter d'occasion » ≠ buy on occasion</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To buy second-hand / used. / On this occasion = à cette occasion.</em></div>
+          <div class="fc-note">occasion (EN) = circonstance, occasion formelle | second-hand = d'occasion</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">déception</span><span class="fc-arrow">≠</span><span class="fc-en">deception</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>His deception was great when he failed.</em><br>= tromperie, duperie (pas « déception »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>His disappointment was great. / He was deeply disappointed.</em></div>
+          <div class="fc-note">deception (EN) = tromperie | disappointment = déception (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">prétendre</span><span class="fc-arrow">≠</span><span class="fc-en">to pretend</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>He pretends to be the best student.</em><br>= faire semblant (pas « prétendre être »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>He claims to be the best student. / He alleges that…</em></div>
+          <div class="fc-note">to pretend = faire semblant | to claim / to allege = prétendre</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Faux-amis — identifier le bon sens</h4></div>
+      <div class="exercise-body">
+        <div id="ex-vie-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('vie')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('vie')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-vie-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('politique',document.querySelectorAll('.module-tab')[1])">Suivant : Politique & Société →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — POLITIQUE & SOCIÉTÉ ═══════════════════ -->
+  <div id="mod-politique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — Essai et version</div>
+      <h2>Faux-amis de la vie politique et sociale</h2>
+      <p>Ces faux-amis apparaissent massivement dans les textes de concours. Une confusion ici produit un contresens grave dans un essai ou une version.</p>
+    </div>
+
+    <div class="fa-grid">
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">assister à</span><span class="fc-arrow">≠</span><span class="fc-en">to assist</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>I assisted the conference.</em><br>= aider, assister quelqu'un (pas « assister à »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I attended the conference. / I was present at the conference.</em></div>
+          <div class="fc-note">to assist = aider | to attend = assister à, participer à</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">éduquer</span><span class="fc-arrow">≠</span><span class="fc-en">to educate</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div><em>to educate ≈ éduquer (instruction) ✅</em><br>Mais « élever / éduquer un enfant » ≠ educate only</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To raise / to bring up a child (élever). To educate = instruire, former.</em></div>
+          <div class="fc-note">to educate = instruire | to raise / bring up = élever un enfant</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">conférence</span><span class="fc-arrow">≠</span><span class="fc-en">conference</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>conference = conférence (grand rassemblement) ✅<br>Mais « donner une conférence » ≠ give a conference</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To give a lecture / a talk. A conference = grand événement.</em></div>
+          <div class="fc-note">lecture / talk = conférence-cours | conference = sommet, congrès</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">important</span><span class="fc-arrow">≠</span><span class="fc-en">important</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>important ≈ important ✅ pour le sens de « crucial »<br>Mais en FR : « un important groupe » (grand) ≠ EN</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>A large / significant / major group. Not: an important group (taille).</em></div>
+          <div class="fc-note">important (EN) = crucial, essentiel — pas forcément grand en taille</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">politique</span><span class="fc-arrow">≠</span><span class="fc-en">politics / policy</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux courant</div><em>The government's politics on immigration.</em><br>politics = l'activité politique en général</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>The government's policy on immigration. / Government policies.</em></div>
+          <div class="fc-note">policy = politique (mesure, stratégie) | politics = la politique en général</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">libéral</span><span class="fc-arrow">≠</span><span class="fc-en">liberal</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Faux partiel</div>liberal (EN) = progressiste, ouvert (≠ libéral FR économique)<br>Aux USA : liberal = de gauche</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>A liberal (EN US) = a left-leaning person. A free-market liberal (FR) = a libertarian / neoliberal.</em></div>
+          <div class="fc-note">liberal (EN UK/US) ≠ libéral (FR économique) — faux-ami contextuel</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">éventuel</span><span class="fc-arrow">≠</span><span class="fc-en">eventual</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>The eventual solution would be to reform.</em><br>= final, ultime (pas « éventuel / possible »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>A possible / potential solution would be to reform.</em></div>
+          <div class="fc-note">eventual (EN) = final, ultime | possible / potential = éventuel (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">misère</span><span class="fc-arrow">≠</span><span class="fc-en">misery</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>misery = grande souffrance, malheur ✅<br>Mais « vivre dans la misère » ≠ live in misery only</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To live in poverty / destitution. Misery = état de grand malheur.</em></div>
+          <div class="fc-note">poverty / destitution = misère matérielle | misery = souffrance morale</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">brave</span><span class="fc-arrow">≠</span><span class="fc-en">brave</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>brave (EN) = courageux ✅<br>Mais brave (FR) = bon, honnête ≠ EN</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>He is brave = courageux ✅. He is a brave man (FR : un brave homme) = a good / decent man.</em></div>
+          <div class="fc-note">brave (EN) = courageux | good / decent / honest = brave (FR sens moral)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">lecture</span><span class="fc-arrow">≠</span><span class="fc-en">lecture</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>I enjoy lecture very much.</em><br>= cours magistral, conférence (pas « lecture »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I enjoy reading very much. / I attended an interesting lecture.</em></div>
+          <div class="fc-note">lecture (EN) = cours magistral | reading = lecture (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">résumer</span><span class="fc-arrow">≠</span><span class="fc-en">to resume</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>Let me resume the main points.</em><br>= reprendre, continuer (pas « résumer »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>Let me summarise the main points. / To sum up…</em></div>
+          <div class="fc-note">to resume = reprendre, continuer | to summarise / sum up = résumer</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">journée</span><span class="fc-arrow">≠</span><span class="fc-en">journey</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>I had a long journey at the office.</em><br>= voyage, trajet (pas « journée »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I had a long day at the office. / The journey took 3 hours.</em></div>
+          <div class="fc-note">journey (EN) = voyage, trajet | day / daytime = journée</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Politique & Société — identifier le vrai sens</h4></div>
+      <div class="exercise-body">
+        <div id="ex-politique-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('politique')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('politique')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-politique-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('vie',document.querySelectorAll('.module-tab')[0])">← Vie courante</button>
+      <button class="btn btn-primary" onclick="showMod('verbes',document.querySelectorAll('.module-tab')[2])">Suivant : Verbes & Actions →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — VERBES & ACTIONS ══════════════════════ -->
+  <div id="mod-verbes" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Les verbes trompeurs</div>
+      <h2>Faux-amis verbaux</h2>
+      <p>Les verbes faux-amis sont particulièrement dangereux en thème et en version. Un seul mot mal traduit peut inverser le sens d'une phrase entière.</p>
+    </div>
+
+    <div class="fa-grid">
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">ignorer</span><span class="fc-arrow">≠</span><span class="fc-en">to ignore</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>He ignored the answer.</em><br>= il a délibérément ignoré, pas fait attention (pas « ne pas savoir »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>He didn't know the answer. / He was unaware of the answer.</em></div>
+          <div class="fc-note">to ignore = ignorer volontairement | not to know / to be unaware of = ignorer (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">supporter</span><span class="fc-arrow">≠</span><span class="fc-en">to support</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>to support = soutenir, appuyer ✅<br>Mais « je ne peux pas supporter ça » ≠ I can't support this</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I can't stand / bear / put up with this. / He supports the cause = il soutient ✅.</em></div>
+          <div class="fc-note">to support = soutenir | can't stand / bear = ne pas pouvoir supporter</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">demander</span><span class="fc-arrow">≠</span><span class="fc-en">to demand</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>She demanded me the time.</em><br>= exiger avec insistance (pas « demander poliment »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>She asked me the time. / He demanded an apology = il exigea des excuses.</em></div>
+          <div class="fc-note">to demand = exiger | to ask = demander (FR) | to request = demander (formel)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">rester</span><span class="fc-arrow">≠</span><span class="fc-en">to rest</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>She rested at home all evening.</em><br>= se reposer (pas « rester »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>She stayed / remained at home all evening.</em></div>
+          <div class="fc-note">to rest = se reposer | to stay / remain = rester (FR)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">passer un examen</span><span class="fc-arrow">≠</span><span class="fc-en">to pass an exam</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux (très fréquent)</div><em>I passed my exam tomorrow.</em><br>= réussir un examen (pas « le passer »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I am taking / sitting my exam tomorrow. / I passed = j'ai réussi ✅.</em></div>
+          <div class="fc-note">to take / sit an exam = passer un examen | to pass = réussir</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">réaliser</span><span class="fc-arrow">≠</span><span class="fc-en">to realise</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>to realise = se rendre compte ✅<br>Mais « réaliser un projet » ≠ realise a project</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I realised my mistake = je me suis rendu compte ✅. To carry out / achieve / fulfil a project = réaliser.</em></div>
+          <div class="fc-note">to realise = se rendre compte | to carry out / achieve = réaliser un projet</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">assumer</span><span class="fc-arrow">≠</span><span class="fc-en">to assume</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>He assumes his responsibilities.</em><br>= supposer, présumer (pas « assumer »)</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>He takes on / bears / fulfils his responsibilities.</em></div>
+          <div class="fc-note">to assume = supposer | to take on / bear / fulfil = assumer</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">contrôler</span><span class="fc-arrow">≠</span><span class="fc-en">to control</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>to control = contrôler (maîtriser) ✅<br>Mais « contrôler un billet / passeport » ≠ control</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To check a ticket / passport. To control = maîtriser, dominer ✅.</em></div>
+          <div class="fc-note">to control = maîtriser | to check / inspect = contrôler (vérifier)</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">forcer</span><span class="fc-arrow">≠</span><span class="fc-en">to force</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>to force = forcer, contraindre ✅<br>Mais to force ≠ forcer une serrure</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To force sb to do sth ✅. To break into / force open a lock = forcer une serrure.</em></div>
+          <div class="fc-note">to force sb to = forcer qn à ✅ | to break open / force open = forcer une serrure</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">défier</span><span class="fc-arrow">≠</span><span class="fc-en">to defy</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">⚠️ Partiel</div>to defy = défier, braver ✅<br>Mais attention au registre : to defy = résister à</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To defy authority = défier l'autorité ✅. To challenge sb = défier qn (sport / compétition).</em></div>
+          <div class="fc-note">to defy = braver, défier (résistance) | to challenge = lancer un défi</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">sensibiliser</span><span class="fc-arrow">≠</span><span class="fc-en">to sensitise</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux courant</div><em>We must sensitise people to this issue.</em><br>Possible mais peu usité — sonne maladroit</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>To raise awareness of this issue. / To make people aware of this issue.</em></div>
+          <div class="fc-note">raise awareness of / make aware of = sensibiliser à</div>
+        </div>
+      </div>
+
+      <div class="fa-card">
+        <div class="fc-head"><span class="fc-fr">intéresser (s'~)</span><span class="fc-arrow">≠</span><span class="fc-en">to interest</span></div>
+        <div class="fc-body">
+          <div class="fc-danger"><div class="dl">❌ Faux</div><em>I interest myself in politics.</em><br>= calque du français — incorrect</div>
+          <div class="fc-correct"><div class="dl">✅ Correct</div><em>I am interested in politics. / I take an interest in politics.</em></div>
+          <div class="fc-note">be interested in = s'intéresser à | take an interest in = plus soutenu</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Verbes — identifier le bon sens</h4></div>
+      <div class="exercise-body">
+        <div id="ex-verbes-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('verbes')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('verbes')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-verbes-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('politique',document.querySelectorAll('.module-tab')[1])">← Politique & Société</button>
+      <button class="btn btn-primary" onclick="showMod('pratique',document.querySelectorAll('.module-tab')[3])">Suivant : Pratique →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — PRATIQUE ══════════════════════════════ -->
+  <div id="mod-pratique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Let's practise!</div>
+      <h2>Faux-amis en contexte — sans filets</h2>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Corriger le faux-ami dans la phrase</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('prat')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('prat')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-prat-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire en évitant les faux-amis</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('prat')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('prat')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('verbes',document.querySelectorAll('.module-tab')[2])">← Verbes & Actions</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  vie: {
+    formation: [
+      {q:"'Actually' signifie :",opts:["Actuellement, en ce moment","En fait, en réalité","Finalement","Possiblement"],ans:1},
+      {q:"'Eventually' signifie :",opts:["Éventuellement, peut-être","Finalement, au bout du compte","Actuellement","Certainement"],ans:1},
+      {q:"'Sensible' en anglais signifie :",opts:["Sensible, qui ressent facilement","Raisonnable, sensé","Sensitif","Logique"],ans:1},
+      {q:"Pour dire « bibliothèque » (emprunt de livres), on dit :",opts:["a bookshop","a library","a librairie","a bookstore"],ans:1},
+      {q:"'Deception' en anglais signifie :",opts:["Déception, désillusion","Tromperie, duperie","Décision","Déception légère"],ans:1},
+      {q:"Pour dire « éventuellement » (peut-être) en anglais :",opts:["eventually","actually","possibly / perhaps","currently"],ans:2},
+      {q:"'Sympathetic' en anglais signifie :",opts:["Sympa, agréable","Compatissant, compréhensif","Sociable","Gentil"],ans:1},
+      {q:"'To pretend' signifie :",opts:["Prétendre (affirmer)","Faire semblant","Être prétentieux","Attendre"],ans:1},
+    ]
+  },
+  politique: {
+    formation: [
+      {q:"'To attend a conference' signifie :",opts:["Aider à l'organisation d'une conférence","Assister à / participer à une conférence","Ignorer une conférence","Annoncer une conférence"],ans:1},
+      {q:"'Policy' (vs 'politics') :",opts:["La politique en général (activité)","Une politique / mesure / stratégie spécifique","Un politicien","Un parti politique"],ans:1},
+      {q:"'Eventual' en anglais signifie :",opts:["Éventuel, possible","Final, ultime, définitif","Habituel","Crucial"],ans:1},
+      {q:"Pour dire « cours magistral / conférence académique » :",opts:["a conference","a speech","a lecture","a lesson"],ans:2},
+      {q:"'To resume' signifie :",opts:["Résumer, faire un résumé","Reprendre, continuer après une pause","Assumer","Supposer"],ans:1},
+      {q:"'Journey' signifie :",opts:["Journée, jour","Voyage, trajet","Journal","Démarche"],ans:1},
+      {q:"'Liberal' en anglais américain signifie plutôt :",opts:["Libéral économique (marché libre)","Progressiste, de centre-gauche","Libertaire","Conservateur"],ans:1},
+      {q:"Pour dire « résumer » les points principaux :",opts:["to resume","to realise","to summarise / sum up","to assume"],ans:2},
+    ]
+  },
+  verbes: {
+    formation: [
+      {q:"'To ignore' signifie :",opts:["Ne pas savoir","Ignorer volontairement, ne pas faire attention à","Négliger par ignorance","Oublier"],ans:1},
+      {q:"« Il a passé son examen hier. » →",opts:["He passed his exam yesterday.","He took / sat his exam yesterday.","He gave his exam yesterday.","He made his exam yesterday."],ans:1},
+      {q:"'To assume' signifie :",opts:["Assumer ses responsabilités","Supposer, présumer","Prendre en charge","Avouer"],ans:1},
+      {q:"'To realise' (sens principal) :",opts:["Réaliser un projet","Se rendre compte de","Effectuer une tâche","Atteindre un objectif"],ans:1},
+      {q:"« Je ne peux pas le supporter. » →",opts:["I can't support him.","I can't stand / bear him.","I can't assist him.","I can't rest him."],ans:1},
+      {q:"« Elle est restée à la maison. » →",opts:["She rested at home.","She remained / stayed at home.","She resumed at home.","She assisted at home."],ans:1},
+      {q:"Pour dire « sensibiliser quelqu'un à un problème » :",opts:["to sensitise someone","to interest someone","to raise awareness of","to demand someone"],ans:2},
+      {q:"« Il a demandé l'heure. » →",opts:["He demanded the time.","He asked for the time.","He requested strongly the time.","He claimed the time."],ans:1},
+    ]
+  },
+  prat: {
+    appli: [
+      {fr:"Actually, the economy is growing fast. [actually = en fait — phrase correcte ou incorrecte ?]",hint:"actually = en fait, en réalité — souvent utilisé pour rectifier",ans:"Correct — actually = en fait, en réalité (pas 'actuellement')",accept:["correct","en fait","en réalité"]},
+      {fr:"The government's politics on immigration is controversial. [faux-ami : politics ou policy ?]",hint:"Une mesure spécifique → POLICY",ans:"policy (pas politics) → The government's policy on immigration",accept:["policy"]},
+      {fr:"She attended the lecture on climate change. [correct ?]",hint:"to attend = assister à | lecture = cours magistral",ans:"Correct — attended = a assisté à | lecture = cours magistral",accept:["correct"]},
+      {fr:"I ignored the answer to the question. [sens : ne pas savoir ou ignorer volontairement ?]",hint:"to ignore = ignorer volontairement",ans:"to ignore = volontairement — pour 'ne pas savoir' → I didn't know the answer",accept:["volontairement","didn't know","did not know"]},
+      {fr:"He eventually decided to resign. [eventual = final — sens correct ?]",hint:"eventually = finalement — ici sens correct",ans:"Correct — eventually = finalement, au bout du compte",accept:["correct","finalement"]},
+      {fr:"She is a very sensible person. [sensible = raisonnable ou sensible ?]",hint:"sensible (EN) = raisonnable, sensé",ans:"sensible (EN) = raisonnable — pour 'sensible (FR)' → sensitive",accept:["raisonnable","sensé","sensitive"]},
+      {fr:"Let me resume the key arguments of this essay. [faux-ami : resume ou summarise ?]",hint:"to resume = reprendre | to summarise = résumer",ans:"summarise / sum up (to resume = reprendre, continuer)",accept:["summarise","sum up"]},
+      {fr:"He assumed his duties as director from the first day. [assume ici = correct ou faux-ami ?]",hint:"to assume = supposer... mais aussi 'prendre en charge' en EN soutenu",ans:"Partiellement correct — but better: took on / took up his duties",accept:["took on","took up","correct","partiellement"]},
+    ],
+    theme: [
+      {fr:"En fait, la situation est bien plus complexe qu'il n'y paraît.",ans:"Actually / In fact, the situation is far more complex than it appears."},
+      {fr:"Il a finalement décidé de démissionner après des semaines de pression.",ans:"He eventually decided to resign after weeks of pressure."},
+      {fr:"Le gouvernement a adopté une nouvelle politique en matière d'immigration.",ans:"The government has adopted a new policy on immigration."},
+      {fr:"Elle a assisté à la conférence sur les inégalités économiques.",ans:"She attended the conference / lecture on economic inequalities."},
+      {fr:"Je ne savais pas qu'il avait démissionné.",ans:"I didn't know / I was unaware that he had resigned."},
+      {fr:"Il faut sensibiliser les jeunes aux dangers des réseaux sociaux.",ans:"We need to raise young people's awareness of the dangers of social media."},
+      {fr:"Il a passé son examen de droit hier matin.",ans:"He took / sat his law exam yesterday morning."},
+      {fr:"Je ne peux pas supporter cette injustice plus longtemps.",ans:"I can't stand / bear this injustice any longer."},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['vie','politique','verbes','pratique'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA.prat.appli.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text">${item.fr}</div>
+    <div class="q-hint">💭 ${item.hint}</div>
+    <input class="blank-input" id="appli-prat-${i}" placeholder="ta réponse…" autocomplete="off" spellcheck="false" style="min-width:280px">
+    <div class="feedback" id="fb-prat-appli-${i}"></div></div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+    <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction…" rows="2"></textarea>
+    <div class="feedback" id="fb-${mod}-theme-${i}"></div></div>`).join('');
+}
+
+function selectMcq(el){
+  document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const items=DATA.prat.appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-prat-'+i);
+    const fb=document.getElementById('fb-prat-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-prat-appli',correct,items.length); updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    const fb=document.getElementById('fb-'+mod+'-theme-'+i);
+    fb.className='feedback show ok';
+    fb.innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);document.getElementById('score-prat-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent ! Continue comme ça.':pct>=60?'👍 Pas mal ! Revois les erreurs.':'💪 Relis le cours et recommence.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}% de bonnes réponses</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+8+8+8+8;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['vie','politique','verbes'].forEach(m=>renderFormation(m));
+  renderAppli('prat'); renderTheme('prat');
+};
+</script>
+</body>
+</html>
